@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plataforma de práctica de Web Development: pruebas por secciones y aleatorias.">
+<title>DevQuiz Studio — Web Development</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--panel2:#eef1f8;--text:#182033;--muted:#68738a;--line:#e1e6f0;--accent:#6558e8;--accent2:#12b8a6;--good:#16885c;--bad:#d94b63;--shadow:0 16px 45px #26304a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;transition:.25s}
+body.night{--bg:#0c1020;--panel:#151b2d;--panel2:#202840;--text:#edf1ff;--muted:#9aa6c1;--line:#2b3550;--shadow:0 16px 45px #0005}
+body[data-theme="ocean"]{--accent:#168aad;--accent2:#52b6a8}body[data-theme="sunset"]{--accent:#e56b6f;--accent2:#f4a261}body[data-theme="forest"]{--accent:#39856a;--accent2:#9abf67}body[data-theme="violet"]{--accent:#8957d5;--accent2:#d17bdc}body[data-theme="mono"]{--accent:#536174;--accent2:#929eae}body[data-theme="cyber"]{--accent:#00a8a8;--accent2:#c13cff}body[data-theme="rose"]{--accent:#d45b91;--accent2:#f0a6ca}body[data-theme="amber"]{--accent:#c07b1a;--accent2:#e6b84a}body[data-theme="mint"]{--accent:#279b85;--accent2:#9ad8b8}body[data-theme="blue"]{--accent:#4169c9;--accent2:#61a5fa}body[data-theme="candy"]{--accent:#b14ec5;--accent2:#ff8fbd}
+button,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px max(22px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-weight:900}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.soft,.primary,.iconbtn{padding:9px 13px;border-radius:11px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.primary{background:var(--accent);color:#fff;border-color:transparent;font-weight:700}.iconbtn{font-size:17px;padding:8px 11px}.layout{max-width:1200px;margin:30px auto;padding:0 22px;display:grid;grid-template-columns:265px 1fr;gap:24px}.sidebar,.panel,.hero,.quizbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.sidebar{padding:18px;height:max-content;position:sticky;top:84px}.side-title{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:4px 8px 12px}.navitem{width:100%;text-align:left;padding:10px 11px;border-radius:10px;background:transparent;color:var(--text);display:flex;justify-content:space-between;gap:8px;margin:2px 0}.navitem:hover,.navitem.active{background:var(--panel2);color:var(--accent)}.count{color:var(--muted);font-size:12px}.main{min-width:0}.hero{padding:27px 30px;background:linear-gradient(120deg,var(--panel),var(--panel2));position:relative;overflow:hidden}.hero:after{content:"</>";position:absolute;right:35px;top:8px;font-size:105px;font-weight:900;color:var(--accent);opacity:.08}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:1.8px;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-1.5px;margin:9px 0}.hero p{color:var(--muted);max-width:620px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{padding:15px 17px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.stat strong{display:block;font-size:23px}.stat span{color:var(--muted);font-size:12px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:19px 0}.toolbar select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:10px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--text);transition:.2s}.topic:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow)}.topic .emoji{font-size:21px}.topic h3{margin:7px 0 3px;font-size:15px}.topic p{margin:0;color:var(--muted);font-size:12px;min-height:38px}.topic-foot{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted);font-size:11px}.topic-foot b{color:var(--accent)}.quizbox{padding:24px;margin-top:20px}.quiztop{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px}.progress{height:7px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:12px 0 24px}.progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:.3s}.question{font-size:21px;line-height:1.35;font-weight:750;margin:12px 0 19px}.answers{display:grid;gap:10px}.answer{padding:13px 15px;border:1px solid var(--line);border-radius:12px;text-align:left;background:var(--panel);color:var(--text)}.answer:hover{border-color:var(--accent);background:var(--panel2)}.answer.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}.answer.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))}.answer.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}.feedback{margin-top:14px;padding:12px;border-radius:12px;background:var(--panel2);color:var(--muted);display:none}.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.result{text-align:center;padding:22px}.result .score{font-size:54px;font-weight:900;color:var(--accent)}.hidden{display:none!important}.music{display:flex;align-items:center;gap:8px}.music small{color:var(--muted)}.footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 10px}.theme-select{max-width:150px}.mobile-menu{display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:18px auto}.sidebar{position:static;display:none}.sidebar.open{display:block}.mobile-menu{display:inline-flex}.cards{grid-template-columns:1fr}.hero{padding:22px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.topbar{padding:10px 14px}.brand small{display:none}}
+</style></head>
+<body data-theme="default">
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">&lt;/&gt;</div><div>DevQuiz Studio<small>Web development practice</small></div></div>
+ <div class="top-actions">
+  <button class="soft mobile-menu" id="menuBtn">☰</button>
+  <div class="music"><button class="soft" id="musicBtn">♫ Activar lo-fi</button><small id="musicState">Audio apagado</small></div>
+  <select class="theme-select" id="themeSelect" aria-label="Tema visual">
+   <option value="default">Tema 1 · Aurora</option><option value="ocean">Tema 2 · Ocean</option><option value="sunset">Tema 3 · Sunset</option><option value="forest">Tema 4 · Forest</option><option value="violet">Tema 5 · Violet</option><option value="mono">Tema 6 · Minimal</option><option value="cyber">Tema 7 · Cyber</option><option value="rose">Tema 8 · Rose</option><option value="amber">Tema 9 · Amber</option><option value="mint">Tema 10 · Mint</option><option value="blue">Tema 11 · Blue</option><option value="candy">Tema 12 · Candy</option>
+  </select>
+  <button class="iconbtn" id="nightBtn" title="Modo noche">☾</button>
+ </div>
+</header>
+<div class="layout">
+ <aside class="sidebar" id="sidebar"><div class="side-title">Tu entrenamiento</div>
+  <button class="navitem active" data-view="home">⌂ <span>Panel principal</span><span class="count">⌁</span></button>
+  <button class="navitem" data-view="random">⤨ <span>Prueba aleatoria</span><span class="count">Mix</span></button>
+  <div class="side-title" style="margin-top:20px">Secciones</div>
+  <div id="sideTopics"></div>
+ </aside>
+ <main class="main">
+  <section id="homeView">
+   <div class="hero"><div class="eyebrow">Aprende · practica · domina</div><h1>Tu próximo nivel<br>comienza con una pregunta.</h1><p>Entrena tus conocimientos de desarrollo web con pruebas por sección o desafíos aleatorios. Responde, revisa tus explicaciones y mide tu progreso.</p></div>
+   <div class="stats"><div class="stat"><strong id="topicStat">22</strong><span>Áreas de conocimiento</span></div><div class="stat"><strong id="questionStat">60+</strong><span>Preguntas disponibles</span></div><div class="stat"><strong id="bestStat">—</strong><span>Mejor puntuación</span></div></div>
+   <div class="toolbar"><button class="primary" id="startRandom">⤨ Iniciar prueba aleatoria</button><button class="soft" id="startAll">Todas las secciones</button><select id="questionCount"><option value="10">10 preguntas</option><option value="15">15 preguntas</option><option value="20">20 preguntas</option><option value="30">30 preguntas</option></select></div>
+   <div class="section-head"><div><h2>Explora las secciones</h2><p>Selecciona un tema para practicar de forma enfocada.</p></div></div>
+   <div class="cards" id="topicCards"></div>
+  </section>
+  <section id="quizView" class="hidden">
+   <div class="section-head"><div><div class="eyebrow">Modo de práctica</div><h2 id="quizTitle">Prueba</h2><p id="quizSubtitle">Responde y aprende.</p></div><button class="soft" id="exitQuiz">✕ Salir</button></div>
+   <div class="quizbox" id="quizContent"></div>
+  </section>
+  <div class="footer">DevQuiz Studio · Contenido basado en tu temario de Web Development · Progreso guardado localmente en este navegador.</div>
+ </main>
+</div></div>
+<script>
+const topics = [
+{ name:"Web Development Fundamentals", icon:"🌐", desc:"Internet, sitios web, Git y debugging.", qs:[
+["¿Qué función cumple HTML en una página web?",["Define la estructura y el contenido","Controla el almacenamiento del servidor","Compila JavaScript"],0,"HTML estructura el contenido; CSS presenta y JavaScript aporta comportamiento."],
+["¿Qué describe mejor el proceso de servir un sitio web?",["El navegador solicita recursos a un servidor","El CSS se convierte en una base de datos","Git publica automáticamente cualquier archivo"],0,"El navegador realiza solicitudes HTTP y el servidor responde con recursos."],
+["¿Para qué se utiliza Git principalmente?",["Control de versiones y colaboración","Diseño de interfaces","Crear consultas SQL"],0,"Git registra cambios y facilita ramas, historial y colaboración."]
+]},
+{ name:"HTML5", icon:"🧱", desc:"Estructura, etiquetas, enlaces, imágenes y listas.", qs:[
+["¿Cuál es la declaración correcta del tipo de documento HTML5?",["<!DOCTYPE html>","<doctype html5>","<html version='5'>"],0,"DOCTYPE informa al navegador que el documento utiliza HTML5."],
+["¿Qué etiqueta crea un enlace?",["<a>","<linkto>","<href>"],0,"La etiqueta <a> utiliza el atributo href para definir el destino."],
+["¿Qué atributo ofrece texto alternativo para una imagen?",["alt","srcset","titleonly"],0,"alt aporta una alternativa textual accesible y útil si la imagen no carga."],
+["¿Qué elemento representa una lista ordenada?",["<ol>","<ul>","<li>"],0,"<ol> crea una lista numerada; <ul> crea una lista sin orden."],
+["¿Qué elemento contiene el contenido visible de la página?",["<body>","<head>","<meta>"],0,"El contenido principal visible se coloca dentro de body."]
+]},
+{ name:"CSS3", icon:"🎨", desc:"Selectores, cascada, box model y responsive.", qs:[
+["¿Qué significa CSS?",["Cascading Style Sheets","Computer Style Syntax","Creative Site System"],0,"CSS significa hojas de estilo en cascada."],
+["¿Qué propiedad cambia el espacio interior de un elemento?",["padding","margin","outline"],0,"Padding es el espacio entre el contenido y el borde."],
+["En el box model estándar, ¿qué incluye el tamaño total?",["Contenido, padding, borde y margen","Solo contenido y texto","Únicamente borde y margen"],0,"El modelo de caja considera contenido, padding, borde y margen."],
+["¿Qué regla permite aplicar estilos según el ancho de pantalla?",["@media","@font-face","@import-only"],0,"Las media queries adaptan estilos a características del dispositivo o viewport."],
+["¿Qué determina la especificidad CSS?",["Qué regla prevalece cuando hay conflictos","La velocidad de descarga de imágenes","El orden de los archivos HTML"],0,"La especificidad compara la fuerza de selectores; también intervienen cascada e importancia."]
+]},
+{ name:"Flexbox", icon:"↔️", desc:"Ejes, alineación, distribución y flex shorthand.", qs:[
+["¿Qué valor activa Flexbox en un contenedor?",["display: flex","position: flex","layout: flex"],0,"display:flex crea un contenedor flex y organiza sus hijos."],
+["¿Qué propiedad define el eje principal?",["flex-direction","align-items","flex-wrap"],0,"flex-direction establece row, column y sus variantes."],
+["En un contenedor con flex-direction: row, ¿qué alinea justify-content?",["El eje horizontal principal","El eje vertical transversal","El tamaño de fuente"],0,"justify-content distribuye elementos sobre el eje principal."],
+["¿Qué propiedad alinea elementos en el eje transversal?",["align-items","justify-content","flex-basis"],0,"align-items controla la alineación transversal de los elementos flex."]
+]},
+{ name:"CSS Grid", icon:"▦", desc:"Filas, columnas, tracks y layouts complejos.", qs:[
+["¿Qué valor activa CSS Grid?",["display: grid","position: grid","grid: on"],0,"display:grid establece un contenedor de cuadrícula."],
+["¿Qué propiedad define columnas explícitas?",["grid-template-columns","grid-column-gap-only","column-layout"],0,"grid-template-columns define el número y tamaño de columnas."],
+["¿Cuál es una diferencia común entre Grid y Flexbox?",["Grid trabaja en dos dimensiones; Flexbox principalmente en una","Flexbox solo sirve para imágenes","Grid no permite espacios"],0,"Grid organiza filas y columnas; Flexbox distribuye elementos a lo largo de un eje."],
+["¿Qué unidad representa una fracción del espacio disponible en Grid?",["fr","pxx","vwfr"],0,"La unidad fr distribuye el espacio libre proporcionalmente."]
+]},
+{ name:"Bootstrap", icon:"🅱️", desc:"Framework, sistema de 12 columnas y componentes.", qs:[
+["¿Qué es Bootstrap?",["Un framework CSS con componentes y utilidades","Un lenguaje de programación de servidor","Un gestor de bases de datos"],0,"Bootstrap ofrece estilos, componentes y un sistema responsive."],
+["¿Cuántas columnas tiene el sistema clásico de grilla de Bootstrap?",["12","10","16"],0,"El sistema de grilla de Bootstrap se basa en 12 columnas."],
+["¿Cuál clase suele crear un contenedor responsive?",[".container"," .box-grid"," .bootstrap-root"],0,".container proporciona un ancho responsive con puntos de corte."],
+["¿Qué componente sirve para navegación principal?",["Navbar","Modal-only","Tooltip"],0,"Navbar es el componente de barra de navegación."]
+]},
+{ name:"Web Design UI/UX", icon:"🖌️", desc:"Diseño visual, color, tipografía, UI y UX.", qs:[
+["¿Qué describe mejor UX?",["La experiencia global de uso de un producto","El color de un botón únicamente","La sintaxis de HTML"],0,"UX abarca la experiencia, facilidad, utilidad y satisfacción de las personas."],
+["¿Qué significa UI?",["User Interface","Universal Internet","User Integration"],0,"UI es la interfaz con la que interactúa la persona."],
+["¿Qué principio ayuda a mejorar la legibilidad?",["Jerarquía visual y contraste suficiente","Usar todas las fuentes a la vez","Eliminar espacios entre elementos"],0,"Jerarquía, contraste y espaciado ayudan a escanear y comprender el contenido."],
+["¿Qué conviene comprobar al elegir tipografías?",["Legibilidad y licencia de uso","Solo el tamaño del archivo","Que todos los textos estén en mayúsculas"],0,"La tipografía debe ser legible y contar con licencia adecuada para el uso previsto."]
+]},
+{ name:"JavaScript ES6", icon:"⚡", desc:"Sintaxis, tipos, funciones, arrays y objetos.", qs:[
+["¿Cuál es la diferencia habitual entre let y const?",["let permite reasignar; const no permite reasignar el binding","const siempre crea variables globales","let solo guarda números"],0,"const impide reasignar la variable; no vuelve inmutable un objeto."],
+["¿Qué tipo devuelve typeof null en JavaScript?",["object","null","undefined"],0,"Por una particularidad histórica del lenguaje, typeof null devuelve 'object'."],
+["¿Qué hace Array.map()?",["Crea un nuevo array transformando cada elemento","Elimina todos los elementos","Ordena el array automáticamente"],0,"map ejecuta una función por elemento y devuelve un nuevo array."],
+["¿Qué hace filter()?",["Crea un array con los elementos que cumplen una condición","Suma los elementos","Convierte un array en objeto"],0,"filter conserva los elementos para los que el callback devuelve un valor truthy."],
+["¿Qué representa una arrow function?",["Una forma concisa de escribir funciones","Un bucle especial","Una clase de CSS"],0,"Las funciones flecha usan la sintaxis => y tienen reglas propias para this."],
+["¿Qué palabra clave permite crear una instancia de una clase?",["new","this","super"],0,"new crea una instancia e invoca el constructor."],
+["¿Qué método devuelve las claves propias enumerables de un objeto?",["Object.keys()","Object.values()","Object.assign()"],0,"Object.keys devuelve un array con las claves enumerables propias."],
+["¿Qué operador expande elementos de un iterable?",["...","??","==="],0,"El spread syntax ... expande elementos o propiedades en contextos compatibles."]
+]},
+{ name:"React.js", icon:"⚛️", desc:"Componentes, JSX, props, state y hooks.", qs:[
+["¿Qué es un componente React?",["Una pieza reutilizable de interfaz","Una consulta SQL","Un archivo de configuración de Git"],0,"Los componentes encapsulan partes reutilizables de la interfaz."],
+["¿Para qué se utilizan las props?",["Pasar datos de un componente a otro","Guardar contraseñas en el servidor","Cambiar el motor del navegador"],0,"Las props permiten pasar información desde un componente padre a uno hijo."],
+["¿Qué hook se usa comúnmente para estado local?",["useState","useRoute","useClass"],0,"useState declara una variable de estado y su función actualizadora."],
+["¿Qué es JSX?",["Una sintaxis que permite describir UI con una forma similar a HTML","Un lenguaje de base de datos","Un reemplazo de CSS"],0,"JSX es una extensión de sintaxis que suele transformarse a llamadas de React."]
+]},
+{ name:"Unix Command Line", icon:"⌨️", desc:"Bash, terminal, archivos y carpetas.", qs:[
+["¿Qué comando lista archivos y carpetas?",["ls","cd","pwd"],0,"ls muestra el contenido de un directorio."],
+["¿Qué comando cambia el directorio actual?",["cd","mkdir","touch"],0,"cd significa change directory."],
+["¿Qué comando muestra la ruta del directorio actual?",["pwd","cat","rm"],0,"pwd imprime el directorio de trabajo actual."],
+["¿Qué comando crea un directorio?",["mkdir","mv","grep"],0,"mkdir crea directorios."]
+]},
+{ name:"Git, GitHub & Version Control", icon:"🌿", desc:"Repositorios, commits, ramas y colaboración.", qs:[
+["¿Qué comando inicializa un repositorio Git?",["git init","git start","git create"],0,"git init crea un repositorio Git vacío."],
+["¿Qué comando registra cambios en el historial local?",["git commit","git push","git clone"],0,"git commit guarda una instantánea de los cambios preparados."],
+["¿Qué hace git clone?",["Copia un repositorio remoto a local","Borra ramas remotas","Publica un sitio web"],0,"git clone descarga el repositorio y configura el remoto."],
+["¿Para qué sirve una rama (branch)?",["Desarrollar cambios de forma aislada","Cambiar el lenguaje del proyecto","Crear una base de datos"],0,"Las ramas permiten trabajar en líneas de desarrollo independientes."]
+]},
+{ name:"Node.js", icon:"🟩", desc:"JavaScript del lado del servidor, npm y módulos.", qs:[
+["¿Qué es Node.js?",["Un entorno de ejecución de JavaScript fuera del navegador","Un framework CSS","Una base de datos relacional"],0,"Node.js permite ejecutar JavaScript en el servidor y otros entornos."],
+["¿Qué herramienta instala paquetes del ecosistema Node?",["npm","HTML","Flexbox"],0,"npm es el gestor de paquetes habitual del ecosistema Node.js."],
+["¿Qué módulo permite interactuar con archivos en Node?",["fs","react-dom","bootstrap"],0,"El módulo fs proporciona operaciones del sistema de archivos."],
+["¿Qué describe el Event Loop?",["El mecanismo que coordina operaciones y callbacks asíncronos","El ciclo de vida de una etiqueta HTML","Una herramienta de diseño"],0,"El event loop coordina la ejecución de callbacks y tareas asíncronas."]
+]},
+{ name:"Express.js", icon:"🚂", desc:"Servidores, rutas REST y middleware.", qs:[
+["¿Qué es Express?",["Un framework web minimalista para Node.js","Un motor SQL","Un preprocesador CSS"],0,"Express facilita crear aplicaciones y APIs web sobre Node.js."],
+["¿Qué método define una ruta GET en Express?",["app.get()","app.fetchHTML()","app.routeCSS()"],0,"app.get registra un manejador para solicitudes HTTP GET."],
+["¿Qué es middleware?",["Una función que participa en el ciclo solicitud-respuesta","Una tabla de base de datos","Un tipo de componente React"],0,"Middleware puede ejecutar código, modificar req/res o pasar el control con next()."]
+]},
+{ name:"APIs", icon:"🔌", desc:"HTTP, documentación, autenticación y JSON.", qs:[
+["¿Qué significa API?",["Application Programming Interface","Applied Program Internet","Advanced Page Integration"],0,"Una API define cómo interactúan distintos programas o componentes."],
+["¿Qué formato representa datos como pares clave-valor?",["JSON","JPEG","CSS"],0,"JSON es un formato ligero de intercambio de datos."],
+["¿Qué método HTTP suele recuperar un recurso?",["GET","POST","DELETE"],0,"GET solicita la representación de un recurso."],
+["¿Qué es autenticación básica de una API?",["Un mecanismo para verificar la identidad o credenciales","Un estilo de botón","Una consulta de lectura SQL"],0,"La autenticación permite verificar quién realiza una solicitud."]
+]},
+{ name:"EJS", icon:"📄", desc:"Plantillas, layouts, parciales y datos dinámicos.", qs:[
+["¿Para qué se utiliza EJS?",["Crear plantillas HTML con JavaScript incrustado","Gestionar ramas Git","Diseñar bases de datos"],0,"EJS es un motor de plantillas que genera HTML con datos."],
+["¿Qué permite un partial en EJS?",["Reutilizar fragmentos de plantilla","Ejecutar consultas SQL automáticamente","Crear rutas HTTP"],0,"Los parciales permiten reutilizar encabezados, pies u otros fragmentos."],
+["¿Cómo se suele pasar información a una vista con Express?",["res.render('vista', {dato: valor})","git push dato","document.css(dato)"],0,"res.render recibe el nombre de la vista y un objeto de datos."]
+]},
+{ name:"Database Fundamentals", icon:"🗃️", desc:"Modelado, relaciones, ERM y ORM.", qs:[
+["¿Qué representa una relación uno a muchos?",["Un registro de una entidad se relaciona con varios de otra","Cada tabla solo puede tener una fila","Dos bases de datos son idénticas"],0,"Un registro del lado uno puede asociarse con múltiples registros del lado muchos."],
+["¿Qué es un modelo de datos?",["Una representación de entidades, atributos y relaciones","Un diseño de botones","Una rama de Git"],0,"El modelo describe cómo se organizan y relacionan los datos."],
+["¿Qué describe un ORM?",["Mapeo entre objetos del código y estructuras relacionales","Un protocolo de imágenes","Un sistema de estilos"],0,"Un ORM facilita trabajar con tablas mediante abstracciones de objetos."]
+]},
+{ name:"SQL Databases", icon:"🧮", desc:"Esquemas, CRUD, joins y consultas SQL.", qs:[
+["¿Qué sentencia SQL consulta datos?",["SELECT","UPDATE","DROP"],0,"SELECT recupera filas y columnas de una o más tablas."],
+["¿Qué significa CRUD?",["Create, Read, Update, Delete","Copy, Run, Undo, Deploy","Create, Route, Use, Design"],0,"CRUD resume las cuatro operaciones básicas sobre datos."],
+["¿Qué hace un INNER JOIN?",["Devuelve filas con coincidencias en ambas tablas","Borra filas duplicadas siempre","Crea una nueva base de datos"],0,"INNER JOIN combina filas que cumplen la condición de unión en ambas tablas."]
+]},
+{ name:"PostgreSQL", icon:"🐘", desc:"Consultas, relaciones, instalación y paquete pg.", qs:[
+["¿Qué tipo de sistema es PostgreSQL?",["Base de datos relacional objeto-relacional","Framework frontend","Servidor de archivos estáticos"],0,"PostgreSQL es un sistema de gestión de bases de datos objeto-relacional."],
+["¿Qué comando SQL agrega una fila?",["INSERT","SELECT","ALTER"],0,"INSERT INTO añade registros a una tabla."],
+["¿Qué paquete Node se usa comúnmente para conectarse a PostgreSQL?",["pg","ejs","vite"],0,"El paquete pg es un cliente PostgreSQL para Node.js."]
+]},
+{ name:"Deployment", icon:"🚀", desc:"Hosting y publicación de sitios y aplicaciones.", qs:[
+["¿Qué significa deployment?",["Publicar una aplicación en un entorno donde pueda utilizarse","Escribir una variable","Crear un selector CSS"],0,"Deployment es el proceso de desplegar una aplicación o versión."],
+["¿Qué servicio se menciona en el temario para alojar sitios estáticos?",["GitHub Pages","PostgreSQL","Express Middleware"],0,"El temario incluye GitHub Pages para hosting de sitios estáticos."],
+["¿Qué necesitas normalmente para que una app sea accesible públicamente?",["Un entorno de hosting y configuración de despliegue","Solo una captura de pantalla","Una variable let"],0,"Una aplicación debe desplegarse en un servicio o infraestructura accesible."]
+]},
+{ name:"Building RESTful APIs", icon:"🛠️", desc:"Principios REST, métodos HTTP y route handlers.", qs:[
+["¿Qué método HTTP suele crear un recurso?",["POST","GET","HEAD"],0,"POST suele enviar datos para crear o procesar un recurso."],
+["¿Qué método HTTP suele reemplazar completamente un recurso?",["PUT","PATCH","OPTIONS"],0,"PUT se utiliza comúnmente para reemplazar la representación de un recurso."],
+["¿Qué método HTTP se usa para eliminar un recurso?",["DELETE","TRACE","CONNECT"],0,"DELETE solicita eliminar el recurso identificado."],
+["¿Qué significa REST?",["Representational State Transfer","Remote Server Text","Reusable Express Syntax"],0,"REST es un estilo arquitectónico para sistemas distribuidos."]
+]},
+{ name:"Authentication & Security", icon:"🔐", desc:"Hashing, salting, sesiones, cookies y OAuth.", qs:[
+["¿Cuál es la diferencia general entre hashing y cifrado?",["Hashing es unidireccional; el cifrado es reversible con una clave","Son exactamente iguales","El cifrado no utiliza claves"],0,"Un hash no está diseñado para revertirse; el cifrado permite recuperar el dato con la clave adecuada."],
+["¿Para qué se usa bcrypt habitualmente?",["Hash de contraseñas","Diseñar interfaces","Crear rutas de React"],0,"bcrypt es una función de hash diseñada para almacenar contraseñas de forma más segura."],
+["¿Qué es una cookie?",["Un pequeño dato que el navegador almacena y envía según reglas del dominio","Un archivo ejecutable de Node","Una tabla SQL"],0,"Las cookies pueden ayudar a mantener sesiones y preferencias."],
+["¿Qué protege una variable de entorno?",["Configuraciones y secretos fuera del código fuente","El tamaño del viewport","La jerarquía visual"],0,"Las variables de entorno permiten configurar secretos sin escribirlos directamente en el código."]
+]},
+{ name:"Web3 & Blockchain", icon:"⛓️", desc:"Web3, blockchain, canisters y actores Motoko.", qs:[
+["¿Qué es una blockchain?",["Un registro distribuido organizado en bloques enlazados criptográficamente","Una hoja de estilos","Un servidor HTTP tradicional"],0,"Una blockchain mantiene un registro compartido con bloques vinculados."],
+["En Internet Computer, ¿qué es un canister?",["Una unidad de software que combina código y estado","Un selector CSS","Un tipo de token ERC-20"],0,"Un canister es una unidad desplegable que ejecuta código y mantiene estado."],
+["¿Qué es un actor en Motoko?",["Una unidad concurrente que encapsula estado y comportamiento","Una etiqueta HTML","Un comando de terminal"],0,"El modelo de actores ayuda a estructurar computación concurrente."]
+]},
+{ name:"Deploy CV Website to Blockchain", icon:"🪪", desc:"Cycles wallet, canister y despliegue de CV.", qs:[
+["¿Para qué se utilizan los cycles en Internet Computer?",["Pagar recursos de cómputo y almacenamiento de canisters","Dar estilo a componentes","Crear commits Git"],0,"Los cycles representan recursos para ejecutar y mantener canisters."],
+["¿Qué objetivo tiene el proyecto CV en blockchain del temario?",["Desplegar un sitio personal estático en Internet Computer","Crear un sistema operativo","Entrenar un modelo CSS"],0,"El proyecto consiste en construir y desplegar un sitio CV personal."]
+]},
+{ name:"React Frontend + Blockchain Backend", icon:"🔗", desc:"React, canisters, CRUD y Candid.", qs:[
+["¿Qué integración describe este módulo?",["Frontend React conectado a un backend en Internet Computer","React conectado solo a CSS","Una API REST sin frontend"],0,"El módulo combina una interfaz React con persistencia en un canister."],
+["¿Para qué se utiliza Candid en este contexto?",["Describir e interactuar con interfaces de canisters","Diseñar paletas de color","Administrar paquetes npm"],0,"Candid describe interfaces y permite probar interacciones con servicios."]
+]},
+{ name:"Create Your Own Crypto Token", icon:"🪙", desc:"Token ERC-20, faucet, principals y Plug wallet.", qs:[
+["¿Qué estándar inspira el token fungible del proyecto?",["ERC-20","ERC-721","HTTP/2"],0,"ERC-20 es un estándar ampliamente utilizado para tokens fungibles."],
+["¿Qué es un faucet en el proyecto?",["Un contrato que distribuye pequeñas cantidades del token","Un editor de código","Una base de datos SQL"],0,"El faucet dispensa pequeñas cantidades del token a usuarios."],
+["¿Para qué sirve un principal ID?",["Identificar usuarios y contratos en Internet Computer","Definir estilos de texto","Crear una tabla SQL"],0,"Los principal IDs identifican entidades que interactúan con Internet Computer."]
+]},
+{ name:"Create an NFT & Marketplace", icon:"🖼️", desc:"NFT ERC-721, minting, marketplace y transferencia.", qs:[
+["¿Qué estándar se menciona para crear NFTs?",["ERC-721","ERC-20","CSS Grid"],0,"ERC-721 es un estándar común para tokens no fungibles."],
+["¿Qué acción permite un marketplace de NFTs?",["Crear (mint), comprar y vender NFTs","Compilar CSS a SQL","Administrar ramas Git"],0,"El marketplace del temario permite mint, compra y venta de NFTs."],
+["¿Qué representa la transferencia de un NFT?",["Cambiar la cuenta propietaria del token","Duplicar automáticamente el archivo","Convertir el NFT en una cookie"],0,"La transferencia cambia la propiedad registrada del NFT."]
+]}
+];
+let current=[], index=0, score=0, answered=false, currentTopic=""; let best=Number(localStorage.getItem("devquiz-best")||0);
+const $=s=>document.querySelector(s);
+function renderTopics(){
+ $("#topicCards").innerHTML=topics.map((t,i)=>`<button class="topic" data-topic="${i}"><span class="emoji">${t.icon}</span><h3>${t.name}</h3><p>${t.desc}</p><div class="topic-foot"><span>${t.qs.length} preguntas</span><b>Practicar →</b></div></button>`).join("");
+ $("#sideTopics").innerHTML=topics.map((t,i)=>`<button class="navitem" data-topic="${i}">${t.icon} <span>${t.name}</span><span class="count">${t.qs.length}</span></button>`).join("");
+ $("#topicStat").textContent=topics.length; $("#questionStat").textContent=topics.reduce((a,t)=>a+t.qs.length,0); $("#bestStat").textContent=best?best+"%":"—";
+}
+function startQuiz(qs,title,subtitle){current=qs.map((q)=>({q,topic:title}));index=0;score=0;answered=false;$("#homeView").classList.add("hidden");$("#quizView").classList.remove("hidden");$("#quizTitle").textContent=title;$("#quizSubtitle").textContent=subtitle;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+function startTopic(i){const t=topics[i];startQuiz(t.qs,t.name,"Prueba por sección · "+t.qs.length+" preguntas");}
+function shuffled(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function startRandom(all=false){let pool=all?topics.flatMap(t=>t.qs):topics.flatMap(t=>t.qs);let n=all?pool.length:Number($("#questionCount").value);startQuiz(shuffled(pool).slice(0,n),"Desafío aleatorio",`${n} preguntas mezcladas de todas las áreas`);}
+function renderQuestion(){
+ const item=current[index],q=item.q;answered=false;
+ $("#quizContent").innerHTML=`<div class="quiztop"><span>Pregunta ${index+1} de ${current.length}</span><span>${Math.round(index/current.length*100)}% completado</span></div><div class="progress"><div style="width:${index/current.length*100}%"></div></div><div class="eyebrow">${item.topic}</div><div class="question">${q[0]}</div><div class="answers">${shuffled(q[1].map((a,i)=>({a,correct:i===q[2]}))).map((o,i)=>`<button class="answer" data-correct="${o.correct}"><b>${String.fromCharCode(65+i)}.</b> ${o.a}</button>`).join("")}</div><div class="feedback" id="feedback"></div><div class="quiz-actions"><button class="soft" id="skipBtn">Saltar</button><button class="primary" id="nextBtn" disabled>${index===current.length-1?"Ver resultado":"Siguiente →"}</button></div>`;
+ document.querySelectorAll(".answer").forEach(btn=>btn.addEventListener("click",()=>choose(btn)));
+ $("#nextBtn").addEventListener("click",()=>{if(!answered)return;if(index<current.length-1){index++;renderQuestion()}else showResult()});
+ $("#skipBtn").addEventListener("click",()=>{if(index<current.length-1){index++;renderQuestion()}else showResult()});
+}
+function choose(btn){if(answered)return;answered=true;let ok=btn.dataset.correct==="true";if(ok)score++;document.querySelectorAll(".answer").forEach(b=>{if(b.dataset.correct==="true")b.classList.add("correct");else if(b===btn)b.classList.add("wrong");b.disabled=true;});let q=current[index].q;let f=$("#feedback");f.style.display="block";f.innerHTML=`<strong>${ok?"¡Correcto!":"No es correcto."}</strong> ${q[3]}`;$("#nextBtn").disabled=false;}
+function showResult(){let pct=Math.round(score/current.length*100);if(pct>best){best=pct;localStorage.setItem("devquiz-best",best);$("#bestStat").textContent=best+"%";}$("#quizContent").innerHTML=`<div class="result"><div class="eyebrow">Prueba completada</div><div class="score">${pct}%</div><h2>${score} de ${current.length} respuestas correctas</h2><p style="color:var(--muted)"> ${pct>=80?"¡Excelente trabajo! Sigue practicando para mantener el nivel.":pct>=60?"Buen avance. Repasa las explicaciones y vuelve a intentarlo.":"Cada intento cuenta. Revisa los temas y vuelve a practicar."}</p><div class="toolbar" style="justify-content:center"><button class="primary" id="retryBtn">Repetir prueba</button><button class="soft" id="homeBtn">Volver al panel</button></div></div>`;$("#retryBtn").onclick=()=>{let qs=current.map(x=>x.q);startQuiz(shuffled(qs),$("#quizTitle").textContent,"Nuevo intento · preguntas mezcladas")};$("#homeBtn").onclick=goHome;}
+function goHome(){$("#quizView").classList.add("hidden");$("#homeView").classList.remove("hidden");document.querySelectorAll(".navitem").forEach(n=>n.classList.remove("active"));document.querySelector('[data-view="home"]').classList.add("active");}
+$("#topicCards").addEventListener("click",e=>{let b=e.target.closest("[data-topic]");if(b)startTopic(+b.dataset.topic)});
+$("#sideTopics").addEventListener("click",e=>{let b=e.target.closest("[data-topic]");if(b)startTopic(+b.dataset.topic)});
+$("#startRandom").onclick=()=>startRandom();$("#startAll").onclick=()=>startRandom(true);
+$("#exitQuiz").onclick=goHome;
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{if(b.dataset.view==="random")startRandom();else goHome();});
+$("#nightBtn").onclick=()=>{document.body.classList.toggle("night");$("#nightBtn").textContent=document.body.classList.contains("night")?"☀":"☾";localStorage.setItem("devquiz-night",document.body.classList.contains("night")?"1":"0")};
+if(localStorage.getItem("devquiz-night")==="1"){document.body.classList.add("night");$("#nightBtn").textContent="☀"}
+$("#themeSelect").onchange=e=>{document.body.dataset.theme=e.target.value;localStorage.setItem("devquiz-theme",e.target.value)};
+if(localStorage.getItem("devquiz-theme")){$("#themeSelect").value=localStorage.getItem("devquiz-theme");document.body.dataset.theme=$("#themeSelect").value}
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+renderTopics();
+// Original procedural lo-fi ambience generated locally with Web Audio API; no external copyrighted recording.
+let audioCtx=null,master=null,loopTimer=null,playing=false;
+function playLofi(){
+ const C=window.AudioContext||window.webkitAudioContext;if(!C){$("#musicState").textContent="Audio no disponible";return}
+ audioCtx=audioCtx||new C();audioCtx.resume();master=audioCtx.createGain();master.gain.value=.12;master.connect(audioCtx.destination);
+ const notes=[261.63,329.63,392,493.88,349.23,440,523.25,392];let step=0;
+ function beat(){if(!playing)return;let now=audioCtx.currentTime;let freq=notes[step%notes.length];[1,1.25,1.5].forEach((mul,k)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=k===0?"triangle":"sine";o.frequency.value=freq*mul;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(k===0?.16:.045,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+1.15);o.connect(g);g.connect(master);o.start(now);o.stop(now+1.2)});let bass=audioCtx.createOscillator(),bg=audioCtx.createGain();bass.type="sine";bass.frequency.value=freq/2;bg.gain.setValueAtTime(.0001,now);bg.gain.exponentialRampToValueAtTime(.13,now+.02);bg.gain.exponentialRampToValueAtTime(.0001,now+.7);bass.connect(bg);bg.connect(master);bass.start(now);bass.stop(now+.75);step++;loopTimer=setTimeout(beat,650);}
+ beat();
+}
+$("#musicBtn").onclick=()=>{if(!playing){playing=true;playLofi();$("#musicBtn").textContent="Ⅱ Pausar lo-fi";$("#musicState").textContent="Ambiente original · generado localmente"}else{playing=false;clearTimeout(loopTimer);if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.08);$("#musicBtn").textContent="♫ Activar lo-fi";$("#musicState").textContent="Audio pausado"}};
+</script></body></html>
